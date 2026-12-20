@@ -7,6 +7,10 @@ export default function Game() {
         ["wall", "wall", "wall", "wall", "wall"]
     ];
 
+    const mapRender = gameMap.map((row) => {
+        return gameMap[0][1][2][3][4][5];
+    });
+
     return (
         <div>Bruhogue</div>
     );
