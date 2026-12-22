@@ -7,25 +7,21 @@ export default function Game() {
         ["wall", "wall", "wall", "wall", "wall"]
     ];
 
-    const mapRender = gameMap.map((row, y) => {
-        return (
-            <div key={y}>
-                {row.map((tile, x) => {
-                    return (
-                        <div
-                            key={x}
-                            style={{
-                                width: 30,
-                                height: 30,
-                                background: tile === "wall" ? "black" : "white",
-                                border: "1px black solid"
-                            }}
-                        />
-                    );
-                })}
-            </div>
-        );
-    });
+    const mapRender = gameMap.map((row, y) => (
+        <div key={y}>
+            {row.map((tile, x) => (
+                <div
+                    key={x}
+                    style={{
+                        width: 30,
+                        height: 30,
+                        background: tile === "wall" ? "black" : "white",
+                        border: "1px black solid"
+                    }}
+                />
+            ))}
+        </div>
+    ));
 
     return (
         <>
