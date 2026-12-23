@@ -1,3 +1,7 @@
+import { useState } from "react";
+
+const [playerPosition, setPlayerPosition] = useState(x, y);
+
 export default function Game() {
     const gameMap = [
         ["wall", "wall", "wall", "wall", "wall"],
@@ -8,15 +12,15 @@ export default function Game() {
     ];
 
     const mapRender = gameMap.map((row, y) => (
-        <div key={y}>
+        <div key={y} style={{ display: "flex" }}>
             {row.map((tile, x) => (
                 <div
                     key={x}
                     style={{
                         width: 30,
                         height: 30,
-                        background: tile === "wall" ? "black" : "white",
-                        border: "1px black solid"
+                        background: tile === "wall" ? "#8B9299" : "#454B50",
+                        border: "1px #000 solid"
                     }}
                 />
             ))}
@@ -26,7 +30,7 @@ export default function Game() {
     return (
         <>
             <div>Bruhogue</div>
-            <div style={{ display: "flex" }}>
+            <div>
                 {mapRender}
             </div>
         </>
