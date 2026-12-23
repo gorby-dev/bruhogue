@@ -1,3 +1,7 @@
+import { useState } from "react";
+
+const [playerPosition, setPlayerPosition] = useState(x, y);
+
 export default function Game() {
     const gameMap = [
         ["wall", "wall", "wall", "wall", "wall"],
