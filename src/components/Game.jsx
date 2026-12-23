@@ -1,8 +1,7 @@
 import { useState } from "react";
 
-const [playerPosition, setPlayerPosition] = useState(x, y);
-
 export default function Game() {
+
     const gameMap = [
         ["wall", "wall", "wall", "wall", "wall"],
         ["wall", "floor", "floor", "floor", "wall"],
@@ -10,6 +9,11 @@ export default function Game() {
         ["wall", "floor", "floor", "floor", "wall"],
         ["wall", "wall", "wall", "wall", "wall"]
     ];
+
+    const [playerPosition, setPlayerPosition] = useState({
+        x: 2,
+        y: 2
+    });
 
     const mapRender = gameMap.map((row, y) => (
         <div key={y} style={{ display: "flex" }}>
@@ -20,9 +24,14 @@ export default function Game() {
                         width: 30,
                         height: 30,
                         background: tile === "wall" ? "#8B9299" : "#454B50",
-                        border: "1px #000 solid"
+                        border: "1px #000 solid",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center"
                     }}
-                />
+                >
+                    {playerPosition.x === x && playerPosition.y === y && "@"}
+                </div>
             ))}
         </div>
     ));
@@ -38,58 +47,12 @@ export default function Game() {
 }
 
 // export default function Game() {
-//     // **hooks**
-//     // player position
-//     const [playerPosition, setPlayerPosition] = useState({
-//         x: 2,
-//         y: 3
-//     });
-
 //     const [enemyPosition, setEnemyPosition] = useState({
 //         x: 2,
 //         y: 1
 //     })
 //     // game state
 //     const isFirstRender = useRef(true);
-
-//     // dungeon map
-//     const gameMap = [
-//         [
-//             "wall",
-//             "wall",
-//             "wall",
-//             "wall",
-//             "wall",
-//         ],
-//         [
-//             "wall",
-//             "floor",
-//             "floor",
-//             "floor",
-//             "wall",
-//         ],
-//         [
-//             "wall",
-//             "floor",
-//             "floor",
-//             "floor",
-//             "wall",
-//         ],
-//         [
-//             "wall",
-//             "floor",
-//             "floor",
-//             "floor",
-//             "wall",
-//         ],
-//         [
-//             "wall",
-//             "wall",
-//             "wall",
-//             "wall",
-//             "wall",
-//         ],
-//     ];
 
 //     // player movement
 //     useEffect(() => {
