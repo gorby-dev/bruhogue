@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 
 export default function Game() {
-
     const gameMap = [
         ["wall", "wall", "wall", "wall", "wall"],
         ["wall", "floor", "floor", "floor", "wall"],
@@ -35,6 +34,16 @@ export default function Game() {
             ))}
         </div>
     ));
+
+    useEffect = () => {
+        const handleKeyDown = () => {
+
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [];
 
     return (
         <>
