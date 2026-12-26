@@ -35,15 +35,15 @@ export default function Game() {
         </div>
     ));
 
-    useEffect = () => {
-        const handleKeyDown = () => {
-
+    useEffect(() => {
+        const handleKeyDown = (e) => {
+            console.log(e.key);
         };
 
         window.addEventListener("keydown", handleKeyDown);
 
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [];
+    }, []);
 
     return (
         <>
