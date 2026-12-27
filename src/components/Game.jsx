@@ -38,6 +38,20 @@ export default function Game() {
     useEffect(() => {
         const handleKeyDown = (e) => {
             console.log(e.key);
+            setPlayerPosition((prev) => {
+                switch (e.key) {
+                    case "w":
+                        return { ...prev, y: prev.y - 1 };
+                    case "s":
+                        return { ...prev, y: prev.y + 1 };
+                    case "a":
+                        return { ...prev, x: prev.x - 1 };
+                    case "d":
+                        return { ...prev, x: prev.x + 1 };
+                    default:
+                        return prev;
+                }
+            });
         };
 
         window.addEventListener("keydown", handleKeyDown);
