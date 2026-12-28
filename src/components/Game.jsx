@@ -52,6 +52,14 @@ export default function Game() {
                         return prev;
                 }
             });
+
+            if (
+                nextPosition.y >= gameMap.length ||
+                nextPosition.y < 0 ||
+                nextPosition.x >= gameMap[0].length ||
+                nextPosition.x < 0 ||
+                gameMap[nextPosition.y][nextPosition.x] === "wall"
+            ) setPlayerPosition(playerPosition);
         };
 
         window.addEventListener("keydown", handleKeyDown);
