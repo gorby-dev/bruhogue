@@ -76,15 +76,3 @@ export default function Game() {
         </>
     );
 }
-
-//     useEffect(() => {
-//         console.log(`the player is in: ${playerPosition.x}, ${playerPosition.y}`);
-//         console.log(`the goblin is in: ${enemyPosition.x}, ${enemyPosition.y}`);
-//     }, [playerPosition]);
-
-//     useEffect(() => {
-//         setEnemyPosition({
-//             x: 3,
-//             y: 1
-//         });
-//     }, [playerPosition])
